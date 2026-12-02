@@ -650,8 +650,8 @@ const BOARD_2026={year:1953.95,month:91.88}; /* CREB® */
    Alberta West (AWRA): from the "Annual REALTOR Expenses in Alberta — AWRA 2026" planning estimate (Oct 26, 2026). */
 const BOARDS={creb:{name:'CREB®',year:1953.95,month:91.88},awra:{name:'Alberta West',year:1440.50,month:105.53}};
 const BIZ_Y=[['board','Board, association & RECA fees',''],['gli','General liability insurance','']];
-const BIZ=[['desk','Brokerage fees'],['corp','Royal LePage Canada Corporate Fees'],['office','Office rent'],['mls','Board &amp; MLS® system fees'],['tech','Technology, CRM & phone'],['vehicle','Vehicle & travel'],['coaching','Coaching & education'],['assistant','Assistant / admin support'],['prof','Accounting & legal'],['other','Other business costs']];
-const BIZ_NN=['desk','corp','office','mls','tech','vehicle','prof','other'], BIZ_GROW=[['coaching','Coaching & education'],['assistant','Assistant / admin support']];
+const BIZ=[['desk','Brokerage fees'],['corp','Royal LePage Canada Corporate Fees'],['office','Office rent'],['mls','Board &amp; MLS® system fees'],['tech','Technology, CRM & phone'],['vehicle','Vehicle & travel'],['coaching','Coaching & education'],['assistant','Assistant / admin support'],['prof','Accounting & legal'],['other','Other business costs'],['payroll','Payroll']];
+const BIZ_NN=['desk','corp','office','mls','tech','vehicle','prof','other','payroll'], BIZ_GROW=[['coaching','Coaching & education'],['assistant','Assistant / admin support']];
 const PERS_NN=['housing','transport','groceries','utilities','insurance','family','debt','other'], PERS_LIFE=[['lifestyle','Dining, entertainment & travel'],['giving','Giving & charity']];
 const MKTG_PCT=0.10;
 const PERS=[['housing','Housing (mortgage/rent, tax, insurance)'],['transport','Personal transportation'],['groceries','Groceries & household'],['utilities','Utilities & internet'],['insurance','Life, health & other insurance'],['family','Childcare & family'],['debt','Personal debt payments'],['lifestyle','Lifestyle, dining & travel'],['giving','Giving & charity'],['other','Other personal costs']];
@@ -739,7 +739,8 @@ function DEFAULT(){
   tasks:DEFAULT_TASKS.map(t=>({task:t,owner:'Me',action:'',tool:''})),
   inits:[{what:'',date:'',priority:'High'},{what:'',date:'',priority:'Medium'},{what:'',date:'',priority:'Medium'}],
   bizY:{board:'',gli:200},
-  biz:{desk:264,corp:'',office:'',mls:'',board:'',license:'',tech:'',vehicle:'',coaching:'',assistant:'',prof:'',other:''},
+  biz:{desk:264,corp:'',office:'',mls:'',board:'',license:'',tech:'',vehicle:'',coaching:'',assistant:'',prof:'',other:'',payroll:''},
+  bizX:[{name:'',amt:''}],
   pers:{housing:'',transport:'',groceries:'',utilities:'',insurance:'',family:'',debt:'',lifestyle:'',giving:'',other:''},
   save:{extraM:'',rrsp:'',postTax:'',rrspM:'',postTaxM:'',rrspP:'',postTaxP:'',resMonths:'',resAdd:false,rrspWhen:'first',postTaxWhen:'first',debtWhen:'first',resWhen:'first',debt:'',reserves:''},
   alloc:{biz:'',tax:'',pers:''},
@@ -797,6 +798,7 @@ function normalize(){
  S.week.d=WEEK_DAYS.map((d,i)=>{ const r=(S.week.d||[])[i]; const a=Array.isArray(r)?r:(r&&Array.isArray(r.s)?r.s:[]); return {s:WEEK_SLOTS.map((x,j)=>a[j]||'')}; });
  if(S.db&&S.db.ap===undefined) S.db.ap='';
  if(!Array.isArray(S.mktgX)||!S.mktgX.length) S.mktgX=[{name:'',amt:''}];
+ if(!Array.isArray(S.bizX)||!S.bizX.length) S.bizX=[{name:'',amt:''}];
  if(S.mktg&&S.mktg.other!==''&&S.mktg.other!=null){ const o=S.mktg.other; S.mktgX=S.mktgX.filter(x=>x.name||x.amt!==''); S.mktgX.unshift({name:'Other marketing',amt:o}); S.mktg.other=''; }
  if(S.biz&&S.biz.board!==''&&S.biz.board!=null&&(S.bizY.board===''||S.bizY.board==null)){ S.bizY.board=Math.round(n(S.biz.board)*12*100)/100; } if(S.biz) S.biz.board='';
  if(!Array.isArray(S.pri.items)||!S.pri.items.length) S.pri.items=DEFAULT().pri.items;
@@ -1042,6 +1044,8 @@ const SECTIONS=[
     <tr class="sub-h"><td colspan="2">Monthly costs</td></tr>
     <tr class="no-print"><td colspan="2"><span style="font-size:13px;color:var(--bp-dark-grey)">Auto-fill your 2026 board expenses:</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn btn-line btn-sm" id="board-fill" type="button">I am a CREB® agent</button><button class="btn btn-line btn-sm" id="board-fill-aw" type="button">I am an Alberta West agent</button></div></td></tr>
     ${BIZ.filter(([k])=>BIZ_NN.includes(k)).map(([k,l])=>`<tr><td>${l}</td><td style="width:150px">${F('','biz.'+k,{type:'money',aria:l.replace(/<small[^>]*>.*?<\/small>/g,'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')})}</td></tr>`).join('')}
+    </tbody><tbody id="bizx-rows"></tbody><tbody>
+    <tr class="no-print"><td colspan="2"><button class="btn btn-line btn-sm" id="bizx-add" type="button">+ Add an additional business cost</button></td></tr>
     <tr class="sub-h"><td colspan="2">Annual fees <small style="color:#888">— enter the yearly amount</small></td></tr>
     ${BIZ_Y.map(([k,l,h])=>`<tr><td>${l}${h?` <small style="color:#888">(${h})</small>`:''}</td><td style="width:150px">${F('','bizY.'+k,{type:'money',aria:l+' per year'})}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td>Business non-negotiables / yr</td><td class="num" data-o="bizNN"></td></tr></tfoot></table>
@@ -1276,7 +1280,7 @@ function renderShell(){
    ${s.html()}
    <div class="sec-foot">${footHTML(i)}</div>
  </section>`).join('');
- renderSources();renderSrcCards();renderMktgX();renderTasks();renderInits();renderCal();renderPri();renderScore();renderSeason();renderVBank();renderWeek();renderAct();bindMkt();
+ renderSources();renderSrcCards();renderMktgX();renderBizX();renderTasks();renderInits();renderCal();renderPri();renderScore();renderSeason();renderVBank();renderWeek();renderAct();bindMkt();
  applyView(); show(current,false);
 }
 /* "Essentials only" view: the ★ steps plus Start Here and the One-Page Summary. Prev/next skip hidden steps. */
@@ -1326,6 +1330,9 @@ function renderSrcCards(){
  fillAll(el);
 }
 /* Other marketing: agents name their own items and add as many as they need. */
+/* Additional business costs: agents name their own monthly costs and add as many as they need. */
+function renderBizX(){ const el=document.getElementById('bizx-rows'); if(!el) return;
+ el.innerHTML=S.bizX.map((x,i)=>`<tr><td><div style="display:flex;gap:4px;align-items:center"><input data-k="bizX.${i}.name" placeholder="Additional business cost — what is it?" aria-label="Additional business cost ${i+1}">${S.bizX.length>1?`<button class="btn-x no-print" data-del-bx="${i}" title="Remove" type="button">×</button>`:''}</div></td><td style="width:150px">${F('','bizX.'+i+'.amt',{type:'money',aria:'Additional business cost '+(i+1)+' per month'})}</td></tr>`).join(''); }
 function renderMktgX(){ const el=document.getElementById('mktgx-rows'); if(!el) return;
  el.innerHTML=S.mktgX.map((x,i)=>`<tr><td><div style="display:flex;gap:4px;align-items:center"><input data-k="mktgX.${i}.name" placeholder="Other marketing — what is it?" aria-label="Other marketing item ${i+1}">${S.mktgX.length>1?`<button class="btn-x no-print" data-del-mx="${i}" title="Remove" type="button">×</button>`:''}</div></td><td>${F('','mktgX.'+i+'.amt',{type:'money',aria:'Other marketing item '+(i+1)+' per year'})}</td></tr>`).join(''); }
 function renderTasks(){
@@ -1462,12 +1469,14 @@ document.addEventListener('click',e=>{ const mo=document.getElementById('more');
   if(i>=0) ws[i]=''; else { const e=ws.findIndex(x=>!String(x||'').trim()); if(e<0){ toast('All 15 spots are full — clear one first'); return; } ws[e]=w; }
   fillAll(document.getElementById('s-values')); renderVBank(); recompute(); queueSave(); return; }
  if(t.dataset.delAct!==undefined){ S.act.splice(+t.dataset.delAct,1); renderAct(); queueSave(); return; }
+ if(t.dataset.delBx!==undefined){ S.bizX.splice(+t.dataset.delBx,1); if(!S.bizX.length) S.bizX=[{name:'',amt:''}]; renderBizX(); fillAll(document.getElementById('bizx-rows')); recompute(); queueSave(); return; }
  if(t.dataset.delMx!==undefined){ S.mktgX.splice(+t.dataset.delMx,1); if(!S.mktgX.length) S.mktgX=[{name:'',amt:''}]; renderMktgX(); fillAll(document.getElementById('mktgx-rows')); recompute(); queueSave(); return; }
  if(t.dataset.delTask!==undefined){ S.tasks.splice(+t.dataset.delTask,1); renderTasks(); fillAll(document.getElementById('task-body')); queueSave(); return; }
  if(t.dataset.delPri!==undefined){ S.pri.items.splice(+t.dataset.delPri,1); renderPri(); recompute(); queueSave(); return; }
  if(t.dataset.delInit!==undefined){ S.inits.splice(+t.dataset.delInit,1); renderInits(); fillAll(document.getElementById('init-body')); recompute(); queueSave(); return; }
  switch(t.id){
   case 'pri-add': if(S.pri.items.length<5){ S.pri.items.push({goal:'',priority:'',why:'',strategy:'',measure:'',target:'',q:['','','','']}); renderPri(); queueSave(); } break;
+  case 'bizx-add': S.bizX.push({name:'',amt:''}); renderBizX(); fillAll(document.getElementById('bizx-rows')); { const r=document.querySelectorAll('#bizx-rows input[data-k$=".name"]'); if(r.length) r[r.length-1].focus(); } queueSave(); break;
   case 'mktgx-add': S.mktgX.push({name:'',amt:''}); renderMktgX(); fillAll(document.getElementById('mktgx-rows')); { const r=document.querySelectorAll('#mktgx-rows input[data-k$=".name"]'); if(r.length) r[r.length-1].focus(); } queueSave(); break;
   case 'task-add': S.tasks.push({task:'',owner:'',action:'',tool:''}); renderTasks(); fillAll(document.getElementById('task-body')); queueSave(); break;
   case 'act-add': S.act.push({what:'',pri:'',owner:'Me',due:'',done:false}); renderAct(); queueSave(); break;
@@ -1609,7 +1618,7 @@ function calc(){
  const ci=capInfo();
  const mktgTotal=sumObj(S.mktg)+(S.mktgX||[]).reduce((a,x)=>a+n(x.amt),0);
  const pick=(o,ks)=>ks.reduce((a,k)=>a+n(o[k]),0);
- const bizYear=sumObj(S.bizY), bizNN=pick(S.biz,BIZ_NN)*12+bizYear, bizGrow=pick(S.biz,BIZ_GROW.map(x=>x[0]))*12, bizAnnual=bizNN+bizGrow+mktgTotal;
+ const bizYear=sumObj(S.bizY), bizNN=(pick(S.biz,BIZ_NN)+(S.bizX||[]).reduce((a,x)=>a+n(x.amt),0))*12+bizYear, bizGrow=pick(S.biz,BIZ_GROW.map(x=>x[0]))*12, bizAnnual=bizNN+bizGrow+mktgTotal;
  const persNN=pick(S.pers,PERS_NN)*12, persLife=pick(S.pers,PERS_LIFE.map(x=>x[0]))*12, persAnnual=persNN+persLife;
  /* Savings: fixed amounts (monthly ×12 + lump sum) plus an optional % of each commission cheque
     (commission after brokerage deductions). The % parts are added once commission is known. */
