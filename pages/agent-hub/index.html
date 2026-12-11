@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agent Hub — Royal LePage Solutions</title>
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Your central resource for brand assets, print supplies, preferred suppliers, and tools — Royal LePage Solutions.">
 
   <!-- Fonts -->
@@ -296,7 +297,7 @@
     <div class="hub-main">
 
       <!-- Winter Gala banner -->
-      <section class="hub-banner hub-item" data-kw="winter gala party christmas holiday register rsvp event" aria-label="Winter Gala">
+      <section class="hub-banner hub-item" id="hub-banner" data-until="2026-12-12T03:00:00-07:00" data-kw="winter gala party christmas holiday register rsvp event" aria-label="Winter Gala">
         <div class="hub-banner__text">
           <p class="hub-banner__tag">This month · Winter Gala</p>
           <h2 class="hub-banner__title">Winter Gala — Friday, December 11 at Thomson’s Social Hub</h2>
@@ -455,7 +456,7 @@
     // Office calendar feed (Apps Script). Shown if it can't be reached.
     fallbackEvents: [
       { title: 'WestJet Pack presale ends', month: 'NOV', day: '27', time: '', where: 'Winter Gala raffle tickets', featured: false, allDay: true, start: '2026-11-27', end: '2026-11-28', url: '' },
-      { title: 'Winter Gala', month: 'DEC', day: '11', time: '6:00 PM', where: 'Thomson\u2019s Social Hub', featured: true, allDay: false, start: '2026-12-11T18:00:00-07:00', end: '2026-12-11T23:00:00-07:00', url: 'https://info.royallepagesolutions.com/holiday-party/' }
+      { title: 'Winter Gala', month: 'DEC', day: '11', time: '6:00 PM', where: 'Thomson’s Social Hub', featured: true, allDay: false, start: '2026-12-11T18:00:00-07:00', end: '2026-12-11T23:00:00-07:00', url: 'https://info.royallepagesolutions.com/holiday-party/' }
     ]
   };
 
@@ -471,11 +472,20 @@
     /* ── Daytimers flag ─────────────────────────── */
     if (HUB_CONFIG.daytimersOpen && $('hub-office')) $('hub-office').hidden = false;
 
+    /* ── Banner: hide automatically after its data-until date ── */
+    var banner = $('hub-banner');
+    if (banner && banner.getAttribute('data-until') && Date.now() > new Date(banner.getAttribute('data-until')).getTime()) banner.hidden = true;
+
+    /* ── Contacts: hide rows that still hold placeholders ── */
+    [].forEach.call(document.querySelectorAll('.hub-who'), function (row) {
+      if (row.querySelector('a[href*="REPLACE-ME"]')) row.hidden = true;
+    });
+
     /* ── Upcoming dates + Add to calendar (.ics) ── */
     var events = [];
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function icsUtc(iso) { var d = new Date(iso); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z'; }
-    function icsText(t) { return String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+    function icsText(t) { return String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
     function buildIcs(ev) {
       var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Royal LePage Solutions//Agent Hub//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
         'UID:' + Date.now() + '-' + Math.random().toString(36).slice(2) + '@royallepagesolutions.com', 'DTSTAMP:' + icsUtc(new Date().toISOString())];
@@ -501,13 +511,21 @@
     }
     function renderDates(list) {
       var box = $('hub-dates'); if (!box) return;
+      // Drop events that have already ended (the fallback list goes stale otherwise).
+      var now = Date.now();
+      list = list.filter(function (e) {
+        var endIso = e.end || e.start; if (!endIso) return true;
+        var t = new Date(String(endIso).length === 10 ? endIso + 'T00:00:00' : endIso).getTime();
+        return isNaN(t) || t > now;
+      });
       events = list;
+      if (!list.length) { box.innerHTML = '<p class="hub-date__s">No upcoming dates right now.</p>'; return; }
       box.innerHTML = list.map(function (e, i) {
-        var sub = [e.time, e.where].filter(Boolean).join(' \u00b7 ');
+        var sub = [e.time, e.where].filter(Boolean).join(' · ');
         var date = '<div class="hub-date__box' + (e.featured ? ' hub-date__box--red' : '') + '"><div class="hub-date__m">' + esc(e.month) + '</div><div class="hub-date__d">' + esc(e.day) + '</div></div>';
         var text = '<div class="hub-date__t">' + esc(e.title) + '</div>' + (sub ? '<div class="hub-date__s">' + esc(sub) + '</div>' : '');
         if (e.url) {
-          return '<a class="hub-date" href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="' + esc(e.title + ', ' + e.month + ' ' + e.day + ' \u2014 opens event details in a new tab') + '">' + date + '<div>' + text + '</div></a>';
+          return '<a class="hub-date" href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="' + esc(e.title + ', ' + e.month + ' ' + e.day + ' — opens event details in a new tab') + '">' + date + '<div>' + text + '</div></a>';
         }
         var canIcs = !!e.start;
         return '<div class="hub-date">' + date + '<div>' + text + (canIcs ? '<button type="button" class="hub-ics" data-i="' + i + '" aria-label="' + esc('Add ' + e.title + ' to your calendar') + '">Add to calendar</button>' : '') + '</div></div>';
@@ -558,7 +576,7 @@
     }
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
-      if (a && isPlaceholder(a.getAttribute('href'))) { e.preventDefault(); toast('This link isn\u2019t set up yet. Check back soon.'); }
+      if (a && isPlaceholder(a.getAttribute('href'))) { e.preventDefault(); toast('This link isn’t set up yet. Check back soon.'); }
     });
 
     /* ── Search ─────────────────────────────────── */
@@ -566,7 +584,7 @@
     function runSearch() {
       var q = input.value.trim().toLowerCase(), shown = 0;
       [].forEach.call(document.querySelectorAll('.hub-item'), function (el) {
-        if (el.hidden) return;
+        if (el.closest('[hidden]')) return;
         var hay = ((el.getAttribute('data-kw') || '') + ' ' + el.textContent).toLowerCase();
         var ok = !q || q.split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
         el.style.display = ok ? '' : 'none';
@@ -577,7 +595,7 @@
         var any = [].some.call(sec.querySelectorAll('.hub-item'), function (e) { return e.style.display !== 'none'; });
         sec.style.display = any || !q ? '' : 'none';
       });
-      if (q && !shown) { $('hub-empty-msg').textContent = 'Nothing matches \u201c' + input.value.trim() + '\u201d.'; empty.style.display = 'block'; }
+      if (q && !shown) { $('hub-empty-msg').textContent = 'Nothing matches “' + input.value.trim() + '”.'; empty.style.display = 'block'; }
       else empty.style.display = 'none';
     }
     if (input) input.addEventListener('input', runSearch);
