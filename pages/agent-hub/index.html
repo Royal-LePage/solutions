@@ -341,6 +341,7 @@
             <a class="hub-link hub-item" data-kw="brand assets logos colours fonts guidelines" href="https://info.royallepagesolutions.com/pages/agent-hub/brand-assets/">Brand Assets</a>
             <a class="hub-link hub-item" data-kw="print supplies paper folders signs creb catalogue order" href="https://info.royallepagesolutions.com/pages/agent-hub/print-supplies/">Print &amp; Supplies</a>
             <a class="hub-link hub-item" data-kw="preferred suppliers photographers stagers lawyers mortgage directory vendors" href="https://info.royallepagesolutions.com/pages/agent-hub/preferred-suppliers/">Preferred Suppliers</a>
+            <a class="hub-link hub-item" id="hub-daytimers" data-kw="daytimers day planners 2027 order" href="https://info.royallepagesolutions.com/pages/agent-hub/daytimers/"><span>2027 Daytimers</span><span class="hub-note" id="hub-daytimers-note" style="margin-left:auto">Orders closed</span></a>
           </section>
           <section class="hub-panel" data-dyn aria-labelledby="h-deals" data-section>
             <h2 class="hub-h2" id="h-deals">Tools &amp; Platforms</h2>
@@ -361,10 +362,6 @@
             <a class="hub-link hub-item" data-kw="policy manual rules procedures" href="https://REPLACE-ME.invalid/policy-manual">Policy Manual</a>
             <a class="hub-link hub-item" data-kw="brokerage notices announcements memos" href="https://REPLACE-ME.invalid/brokerage-notices">Brokerage Notices</a>
             <a class="hub-link hub-item" data-kw="advertising guidelines reca marketing rules signs" href="https://REPLACE-ME.invalid/advertising-guidelines">Advertising Guidelines</a>
-          </section>
-          <section class="hub-panel" id="hub-office" aria-labelledby="h-office" data-section hidden>
-            <h2 class="hub-h2" id="h-office">Office &amp; events</h2>
-            <a class="hub-link hub-item" id="hub-daytimers" data-kw="daytimers day planners 2027 order" href="https://info.royallepagesolutions.com/pages/agent-hub/daytimers/">2027 Daytimers</a>
           </section>
         </div>
 
@@ -438,7 +435,7 @@
      HUB SETTINGS — edit this block, not the markup
      ══════════════════════════════════════════════ */
   var HUB_CONFIG = {
-    // Show the "2027 Daytimers" link only while orders are open.
+    // "2027 Daytimers" always shows under Marketing. false = shows an "Orders closed" tag; true = no tag.
     daytimersOpen: false,
 
     // Where the "Request a tool or resource" form emails to.
@@ -470,7 +467,16 @@
     function isPlaceholder(href) { return /REPLACE-ME/.test(href || ''); }
 
     /* ── Daytimers flag ─────────────────────────── */
-    if (HUB_CONFIG.daytimersOpen && $('hub-office')) $('hub-office').hidden = false;
+    if (HUB_CONFIG.daytimersOpen && $('hub-daytimers-note')) $('hub-daytimers-note').hidden = true;
+    var daytimersLink = $('hub-daytimers');
+    // Keep Daytimers in the Marketing card even if the Google Sheet replaces that card.
+    function placeDaytimers() {
+      if (!daytimersLink) return;
+      var mkt = [].filter.call(document.querySelectorAll('.hub-groups .hub-panel'), function (p) {
+        var h = p.querySelector('h2'); return h && h.textContent.trim().toLowerCase() === 'marketing';
+      })[0];
+      if (mkt && !mkt.contains(daytimersLink)) mkt.appendChild(daytimersLink);
+    }
 
     /* ── Banner: hide automatically after its data-until date ── */
     var banner = $('hub-banner');
@@ -551,7 +557,7 @@
         var unfinished = [].some.call(n.querySelectorAll('a'), function (a) { return isPlaceholder(a.getAttribute('href')); });
         if (by[k]) builtin[k] = n; else if (unfinished) n.parentNode.removeChild(n);
       });
-      var anchor = $('hub-office');
+      var anchor = null;
       order.forEach(function (k, i) {
         var g = by[k], el = document.createElement('section');
         el.className = 'hub-panel'; el.setAttribute('data-dyn', ''); el.setAttribute('data-section', ''); el.setAttribute('aria-labelledby', 'h-dyn-' + i);
@@ -561,6 +567,7 @@
         }).join('');
         if (builtin[k]) builtin[k].parentNode.replaceChild(el, builtin[k]); else groups.insertBefore(el, anchor);
       });
+      placeDaytimers();
     }
     fetch(HUB_CONFIG.linksUrl).then(function (r) { return r.json(); }).then(function (d) {
       if (d && d.ok && d.links && d.links.length) { renderLinks(d.links); if (input && input.value) runSearch(); }
