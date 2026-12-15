@@ -284,7 +284,7 @@
         <div class="hub-top__tools">
           <div class="hub-search">
             <label for="hub-search">Search the hub</label>
-            <input id="hub-search" type="search" placeholder="Logos, suppliers, deal submission, training…" autocomplete="off">
+            <input id="hub-search" name="hub-q" type="search" role="searchbox" placeholder="Logos, suppliers, deal submission, training…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
           </div>
           <button class="rls-logout" onclick="rlsLogout()">
             <svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M5 2H2v10h3M9 10l3-3-3-3M6 7h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -329,6 +329,12 @@
             <span class="hub-card__title">Business Plan Builder</span>
             <span class="hub-card__desc">Income goal to daily targets, budget, touch calendar and scorecard.</span>
             <span class="hub-card__cta">Build my plan</span>
+          </a>
+          <a class="hub-card hub-item" data-kw="business planning course class recordings video sessions training guide instructions business plan builder 2027 touchpoint ideas" href="https://info.royallepagesolutions.com/pages/agent-hub/business-plan/course/">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EA002A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="1"/><path d="M10 8.5v5l4.5-2.5z" fill="#EA002A"/><path d="M8 21h8"/></svg>
+            <span class="hub-card__title">Business Planning Course</span>
+            <span class="hub-card__desc">Class recordings, a step-by-step guide and sample statements for the Business Plan Builder.</span>
+            <span class="hub-card__cta">Watch the course</span>
           </a>
         </div>
       </section>
@@ -418,14 +424,19 @@
       <h2 class="hub-gate__title">Agent Hub</h2>
       <div class="hub-gate__rule"><span></span><span></span></div>
       <p class="hub-gate__sub">This area is for Royal LePage Solutions agents only.<br>Please enter your access password to continue.</p>
-      <input
-        class="hub-gate__input"
-        type="password"
-        id="hub-gate-input"
-        placeholder="Enter password"
-        autocomplete="current-password"
-      >
-      <button class="hub-gate__btn" id="hub-gate-btn">Enter Hub</button>
+      <form id="hub-gate-form" autocomplete="on" onsubmit="return false">
+        <input type="text" name="username" value="agent-hub" autocomplete="username" tabindex="-1" aria-hidden="true"
+          style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" readonly>
+        <input
+          class="hub-gate__input"
+          type="password"
+          name="password"
+          id="hub-gate-input"
+          placeholder="Enter password"
+          autocomplete="current-password"
+        >
+        <button class="hub-gate__btn" id="hub-gate-btn" type="button">Enter Hub</button>
+      </form>
       <p class="hub-gate__error" id="hub-gate-error"></p>
     </div>
   </div>
@@ -605,7 +616,22 @@
       if (q && !shown) { $('hub-empty-msg').textContent = 'Nothing matches “' + input.value.trim() + '”.'; empty.style.display = 'block'; }
       else empty.style.display = 'none';
     }
-    if (input) input.addEventListener('input', runSearch);
+    if (input) {
+      // Browsers sometimes autofill a saved email into Search, which hides every result.
+      // Only keep text the agent actually typed or pasted.
+      var typed = false;
+      ['keydown', 'paste', 'cut', 'drop'].forEach(function (ev) { input.addEventListener(ev, function () { typed = true; }); });
+      function clearAutofill() {
+        if (!typed && input.value) { input.value = ''; runSearch(); }
+      }
+      input.addEventListener('input', function () {
+        if (!typed && /@/.test(input.value)) { clearAutofill(); return; }
+        runSearch();
+      });
+      // Catch autofill that happens without an input event
+      [0, 400, 1200, 2500].forEach(function (ms) { setTimeout(clearAutofill, ms); });
+      window.addEventListener('pageshow', function () { typed = false; setTimeout(clearAutofill, 50); });
+    }
 
     /* ── Request modal ──────────────────────────── */
     var modal = $('hub-modal'), form = $('hub-form'), lastFocus = null;
