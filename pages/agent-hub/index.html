@@ -13,11 +13,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 
   <!-- Header CSS -->
-  <link rel="stylesheet" href="../../assets/css/header.css?v=1015">
+  <link rel="stylesheet" href="../../assets/css/header.css?v=1016">
   <!-- Site CSS -->
   <link rel="stylesheet" href="../../assets/css/styles.css?v=1001">
   <!-- Header JS -->
-  <script defer src="../../assets/js/header.js?v=1014"></script>
+  <script defer src="../../assets/js/header.js?v=1016"></script>
 
   <style>
     /* ── Password Gate ──────────────────────────── */
@@ -111,7 +111,7 @@
       --rls-light-grey: #EFEFEF;
       --rls-dark-grey:  #4A4A4A;
       --hub-max:        none;
-      --hub-sticky-top: 92px;
+      --hub-sticky-top: 176px;
     }
 
     /* ── Reset / Base ───────────────────────────── */
@@ -123,19 +123,6 @@
       outline: 3px solid var(--rls-red); outline-offset: 2px;
     }
     .hub-banner a:focus-visible, .hub-banner button:focus-visible { outline-color: var(--rls-white); }
-
-    /* ── Header (scoped to this page only) ───────── */
-    body.hub-page header, body.hub-page .rls-header { transition: height .25s ease, padding .25s ease, box-shadow .25s ease; }
-    body.hub-page header img, body.hub-page .rls-header img { max-height: 56px; width: auto; transition: max-height .25s ease; }
-    body.hub-scrolled header, body.hub-scrolled .rls-header {
-      height: 70px !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important;
-      box-shadow: 0 2px 12px rgba(0,0,0,.25);
-    }
-    body.hub-scrolled header img, body.hub-scrolled .rls-header img { max-height: 40px; }
-    /* applied by the overlap guard in the script only when the logo actually collides with a header button */
-    body.hub-hdr-tight1 header img, body.hub-hdr-tight1 .rls-header img { max-height: 40px; max-width: 150px; }
-    body.hub-hdr-tight1 header a[href*="keybox.payload.com"], body.hub-hdr-tight1 .rls-header a[href*="keybox.payload.com"] { font-size: .72rem !important; padding: .45rem .7rem !important; white-space: nowrap; }
-    body.hub-hdr-tight2 header img, body.hub-hdr-tight2 .rls-header img { max-height: 30px; max-width: 120px; }
 
     /* ── Logout button ──────────────────────────── */
     .rls-logout {
@@ -206,6 +193,9 @@
       .hub-top__in, .hub-main { padding-left: 2.5rem; padding-right: 2.5rem; }
     }
     .hub-aside { flex: 1 1 300px; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+    @media (min-width: 1000px) and (max-width: 1024px) {
+      :root { --hub-sticky-top: 146px; }
+    }
     @media (min-width: 1000px) {
       .hub-aside { position: sticky; top: var(--hub-sticky-top); align-self: flex-start; max-height: calc(100vh - var(--hub-sticky-top) - 16px); overflow-y: auto; scrollbar-width: thin; }
     }
@@ -651,26 +641,6 @@
       form.reset();
     });
 
-    /* ── Header: shrink on scroll + overlap guard ── */
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(function () { document.body.classList.toggle('hub-scrolled', window.scrollY > 40); ticking = false; });
-    }
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    function overlapGuard() {
-      var hdr = document.querySelector('header') || document.querySelector('.rls-header');
-      if (!hdr) return;
-      var logo = hdr.querySelector('img');
-      var btn = [].slice.call(hdr.querySelectorAll('a,button')).filter(function (n) { return /deposit/i.test(n.textContent); })[0];
-      if (!logo || !btn) return;
-      function hit() { var a = logo.getBoundingClientRect(), b = btn.getBoundingClientRect(); return a.width && b.width && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom); }
-      document.body.classList.remove('hub-hdr-tight1', 'hub-hdr-tight2');
-      if (hit()) { document.body.classList.add('hub-hdr-tight1'); if (hit()) document.body.classList.add('hub-hdr-tight2'); }
-    }
-    window.addEventListener('resize', overlapGuard);
-    window.addEventListener('load', function () { overlapGuard(); setTimeout(overlapGuard, 600); });
   })();
   </script>
 
