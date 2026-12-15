@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Planning Course — Agent Hub — Royal LePage Solutions</title>
+  <meta name="description" content="Recordings of the three-session Business Planning Course for Royal LePage Solutions agents, with chapters for every step of the Business Plan Builder.">
+  <meta name="robots" content="noindex, nofollow">
+  <script>
+  (function () {
+    var PASS_KEY = 'rls_hub_auth';
+    function simpleHash(str) {
+      var hash = 5381;
+      for (var i = 0; i < str.length; i++) {
+        hash = ((hash << 5) + hash) + str.charCodeAt(i);
+        hash = hash & hash;
+      }
+      return Math.abs(hash).toString(16);
+    }
+    var CORRECT = simpleHash('Solutions');
+    if (sessionStorage.getItem(PASS_KEY) !== CORRECT) {
+      window.location.href = 'https://info.royallepagesolutions.com/pages/agent-hub/';
+    }
+  })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../../assets/css/header.css?v=1016">
+  <link rel="stylesheet" href="../../../../assets/css/styles.css?v=1001">
+  <script defer src="../../../../assets/js/header.js?v=1016"></script>
+
+  <style>
+    :root {
+      --rls-red:        #EA002A;
+      --rls-red-dk:     #c20024;
+      --rls-black:      #000000;
+      --rls-white:      #FFFFFF;
+      --rls-taupe:      #A89E92;
+      --rls-stone:      #D6D1C8;
+      --rls-light-grey: #EFEFEF;
+      --bpc-max:        1100px;
+    }
+    html { overflow-x: hidden; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Roboto', sans-serif; background: var(--rls-white); color: var(--rls-black); overflow-x: hidden; }
+
+    /* ── Hero ───────────────────────────────────── */
+    .bpc-hero { position: relative !important; background: var(--rls-black); color: var(--rls-white); padding: 5rem 2rem 3.5rem; text-align: center; }
+    .bpc-hero__back { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rls-taupe); text-decoration: none; margin-bottom: 1.5rem; transition: color 0.2s; }
+    .bpc-hero__back:hover { color: var(--rls-white); }
+    .bpc-hero__eyebrow { font-weight: 300; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rls-taupe); margin-bottom: 0.75rem; }
+    .bpc-hero__title { font-family: 'Raleway', sans-serif !important; font-weight: 700 !important; font-size: clamp(2rem, 4vw, 3rem) !important; color: var(--rls-white) !important; letter-spacing: -0.01em !important; line-height: 1.1 !important; margin-bottom: 0 !important; }
+    .bpc-hero__title .bpc-accent { color: var(--rls-red) !important; display: inline !important; }
+    .bpc-hero__rule { display: flex; align-items: center; gap: 0.75rem; justify-content: center; margin: 1.25rem auto; width: fit-content; }
+    .bpc-hero__rule span { width: 36px; height: 2px; background: var(--rls-red); display: block; }
+    .bpc-hero__sub { font-weight: 300; font-size: 0.95rem; color: var(--rls-stone); max-width: 560px; margin: 0 auto; line-height: 1.65; }
+    .bpc-hero__cta { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.75rem; padding: 0.8rem 1.5rem; background: var(--rls-red); color: var(--rls-white); text-decoration: none; font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.2s; }
+    .bpc-hero__cta:hover { background: var(--rls-red-dk); }
+
+    /* ── Logout ──────────────────────────────────── */
+    .rls-logout { position: absolute; top: 1.25rem; right: 1.5rem; display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Roboto', sans-serif; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 0.4rem 0.9rem; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+    .rls-logout:hover { color: var(--rls-white); background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); }
+
+    /* ── How it works ────────────────────────────── */
+    .bpc-how { background: var(--rls-light-grey); }
+    .bpc-how__inner { max-width: var(--bpc-max); margin: 0 auto; padding: 2.25rem 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .bpc-how__step { display: flex; gap: 0.9rem; align-items: flex-start; }
+    .bpc-how__num { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--rls-black); color: var(--rls-white); font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
+    .bpc-how__title { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.92rem; margin-bottom: 0.25rem; }
+    .bpc-how__text { font-size: 0.85rem; font-weight: 300; line-height: 1.55; color: #333; }
+
+    /* ── Session tabs ────────────────────────────── */
+    .bpc-main { max-width: var(--bpc-max); margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+    .bpc-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.75rem; }
+    .bpc-tab { text-align: left; background: var(--rls-white); border: 1px solid var(--rls-stone); border-top: 3px solid var(--rls-stone); padding: 1rem 1.1rem; cursor: pointer; transition: border-color 0.2s, background 0.2s; font: inherit; color: inherit; }
+    .bpc-tab:hover { border-top-color: var(--rls-black); }
+    .bpc-tab.is-active { border-top-color: var(--rls-red); background: #fafafa; }
+    .bpc-tab__kicker { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rls-taupe); margin-bottom: 0.35rem; }
+    .bpc-tab.is-active .bpc-tab__kicker { color: var(--rls-red); }
+    .bpc-tab__title { display: block; font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+    .bpc-tab__len { display: block; font-size: 0.78rem; font-weight: 300; color: var(--rls-taupe); margin-top: 0.3rem; }
+    .bpc-watched { display: none; align-items: center; gap: 0.25rem; color: #1a7f37; letter-spacing: 0.06em; }
+    .bpc-tab.is-watched .bpc-watched { display: inline-flex; }
+
+    /* ── Player + chapters ───────────────────────── */
+    .bpc-session { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.75rem; align-items: start; }
+    .bpc-player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--rls-black); }
+    .bpc-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .bpc-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; }
+    .bpc-under__title { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+    .bpc-under__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .bpc-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 1rem; font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: 1px solid var(--rls-black); background: var(--rls-white); color: var(--rls-black); transition: all 0.2s; }
+    .bpc-btn:hover { background: var(--rls-black); color: var(--rls-white); }
+    .bpc-btn.is-done { border-color: #1a7f37; color: #1a7f37; }
+    .bpc-btn.is-done:hover { background: #1a7f37; color: var(--rls-white); }
+    .bpc-summary { margin-top: 0.75rem; font-size: 0.92rem; font-weight: 300; line-height: 1.65; color: #333; max-width: 680px; }
+    .bpc-bring { margin-top: 1.25rem; background: var(--rls-light-grey); border-left: 3px solid var(--rls-red); padding: 0.9rem 1.1rem; }
+    .bpc-bring__label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rls-red); margin-bottom: 0.35rem; }
+    .bpc-bring__text { font-size: 0.88rem; line-height: 1.55; color: #333; }
+
+    .bpc-chapters { border: 1px solid var(--rls-stone); }
+    .bpc-chapters__head { background: var(--rls-black); color: var(--rls-white); padding: 0.85rem 1rem; font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .bpc-chapters__hint { font-family: 'Roboto', sans-serif; font-weight: 300; font-size: 0.72rem; letter-spacing: 0; text-transform: none; color: var(--rls-taupe); margin-top: 0.2rem; }
+    .bpc-chapter { display: flex; align-items: baseline; gap: 0.85rem; width: 100%; padding: 0.7rem 1rem; background: var(--rls-white); border: 0; border-bottom: 1px solid var(--rls-light-grey); text-align: left; cursor: pointer; font: inherit; color: inherit; transition: background 0.15s; }
+    .bpc-chapter:last-child { border-bottom: 0; }
+    .bpc-chapter:hover { background: var(--rls-light-grey); }
+    .bpc-chapter.is-current { background: #fff3f5; }
+    .bpc-chapter__time { flex-shrink: 0; width: 3.1rem; font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 0.78rem; color: var(--rls-red); font-variant-numeric: tabular-nums; }
+    .bpc-chapter__name { font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 0.86rem; line-height: 1.35; }
+
+    /* ── Footer ──────────────────────────────────── */
+    .bpc-help { max-width: var(--bpc-max); margin: 0 auto 3rem; padding: 0 2rem; }
+    .bpc-help__box { border-top: 1px solid var(--rls-stone); padding-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .bpc-help__text { font-size: 0.9rem; font-weight: 300; line-height: 1.6; color: #333; max-width: 620px; }
+    .bpc-help__text strong { font-weight: 500; }
+    .bpc-footer-note { text-align: center; padding: 0 2rem 3rem; font-size: 0.78rem; font-weight: 300; color: var(--rls-taupe); }
+    .bpc-footer-note a { color: var(--rls-taupe); text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .bpc-session { grid-template-columns: 1fr; }
+      .bpc-how__inner { grid-template-columns: 1fr; gap: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .bpc-tabs { grid-template-columns: 1fr; }
+      .bpc-main { padding: 1.75rem 1.25rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="bpc-hero">
+      <button class="rls-logout" onclick="rlsLogout()">
+        <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M5 2H2v10h3M9 10l3-3-3-3M6 7h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Logout
+      </button>
+      <a class="bpc-hero__back" href="https://info.royallepagesolutions.com/pages/agent-hub/">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Agent Hub
+      </a>
+      <p class="bpc-hero__eyebrow">Royal LePage Solutions® · Agent Training</p>
+      <h1 class="bpc-hero__title">Business Planning <span class="bpc-accent">Course</span></h1>
+      <div class="bpc-hero__rule"><span></span><span></span></div>
+      <p class="bpc-hero__sub">Three sessions that take you through the Business Plan Builder from start to finish: where you've been, what you need to earn, and the plan to get there in 2027.</p>
+      <a class="bpc-hero__cta" href="https://info.royallepagesolutions.com/pages/agent-hub/business-plan/">
+        Open the Business Plan Builder
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <section class="bpc-how" aria-label="How to use this course">
+      <div class="bpc-how__inner">
+        <div class="bpc-how__step">
+          <span class="bpc-how__num">1</span>
+          <div><p class="bpc-how__title">Watch in order</p><p class="bpc-how__text">Each session builds on the last. Use the chapters to jump to any step.</p></div>
+        </div>
+        <div class="bpc-how__step">
+          <span class="bpc-how__num">2</span>
+          <div><p class="bpc-how__title">Build as you go</p><p class="bpc-how__text">Keep the Business Plan Builder open in another tab and fill in each step as it's covered.</p></div>
+        </div>
+        <div class="bpc-how__step">
+          <span class="bpc-how__num">3</span>
+          <div><p class="bpc-how__title">Revisit every quarter</p><p class="bpc-how__text">Update your scorecard each quarter and adjust. Your plan should change as your numbers do.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bpc-main">
+      <div class="bpc-tabs" role="tablist" id="bpc-tabs"></div>
+
+      <div class="bpc-session">
+        <div>
+          <div class="bpc-player"><iframe id="bpc-iframe" title="Business Planning Course video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+          <div class="bpc-under">
+            <h2 class="bpc-under__title" id="bpc-title"></h2>
+            <div class="bpc-under__actions">
+              <button class="bpc-btn" id="bpc-mark" type="button"></button>
+              <a class="bpc-btn" id="bpc-yt" target="_blank" rel="noopener">
+                Watch on YouTube
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <p class="bpc-summary" id="bpc-summary"></p>
+          <div class="bpc-bring"><p class="bpc-bring__label">Have ready</p><p class="bpc-bring__text" id="bpc-bring"></p></div>
+        </div>
+
+        <aside class="bpc-chapters" aria-label="Chapters">
+          <div class="bpc-chapters__head">Chapters<div class="bpc-chapters__hint">Click a chapter to jump to it</div></div>
+          <div id="bpc-chapter-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <section class="bpc-help">
+      <div class="bpc-help__box">
+        <p class="bpc-help__text"><strong>Questions about your plan or the builder?</strong> Reach out to Kyle or Cara. Your plan is private: only you can see what you enter.</p>
+        <a class="bpc-btn" href="https://info.royallepagesolutions.com/pages/agent-hub/business-plan/">Go to my plan</a>
+      </div>
+    </section>
+
+    <p class="bpc-footer-note">
+      Royal LePage® Solutions is independently owned and operated. Not intended to solicit buyers or sellers currently under contract with a brokerage.
+      View important notices at <a href="https://rlp.ca/notices" target="_blank" rel="noopener">rlp.ca/notices</a>.
+    </p>
+  </main>
+
+  <script>
+  (function () {
+    /* ── Course content: edit here ─────────────────
+       id = YouTube video ID. Chapter times are mm:ss. */
+    var SESSIONS = [
+      {
+        id: 'fyy_QZg1lIM', label: 'Session 1', title: 'Foundations', length: '47 min',
+        summary: 'Look back on your year, then set the direction: your vision board, 5-year to 90-day goals, core values and mission, ideal client and UVP, and your business model.',
+        bring: 'Your Deal Summary from Deal Manager (Reports › Deal Summary) and a Canva account. The free plan is fine.',
+        chapters: [
+          ['0:00', 'Agent Hub & signing in'],
+          ['1:45', 'Start Here & Look Back'],
+          ['8:48', 'Reflection'],
+          ['15:53', 'Vision board in Canva'],
+          ['23:06', 'Vision & Goals'],
+          ['31:08', 'Values & Mission'],
+          ['36:08', 'Ideal Client & UVP'],
+          ['38:24', 'Business Model & Market'],
+          ['42:47', 'Wrap-up & next week']
+        ]
+      },
+      {
+        id: '4B1iK06DdYQ', label: 'Session 2', title: 'Your Numbers', length: '37 min',
+        summary: 'Turn your goals into numbers: set your GCI goal, build your business and personal budget, plan holdbacks, savings and reserves, see your cash flow by season, and find what’s left.',
+        bring: 'Your Deal Summary, plus a list of your personal and business expenses.',
+        chapters: [
+          ['0:00', 'Recap & Ideal Client / UVP'],
+          ['3:11', 'Your Goal'],
+          ['11:13', 'Your Budget'],
+          ['23:42', 'Savings & Reserves'],
+          ['25:46', 'Seasonality & Cash Flow'],
+          ['33:16', 'Your Numbers & next week']
+        ]
+      },
+      {
+        id: 'sQnKcHRJxE4', label: 'Session 3', title: 'Strategy & The Plan', length: '37 min',
+        summary: 'Build the plan that gets you there: strategic priorities, lead sources, daily activity, your ideal week and touch calendar, client experience, marketing, systems, and your 90-day plan, scorecard and one-page summary.',
+        bring: 'Your completed numbers from Session 2, and your database (to rank A+ to D).',
+        chapters: [
+          ['0:00', 'Strategic Priorities'],
+          ['8:53', 'Lead Generation'],
+          ['14:12', 'Activity Plan'],
+          ['19:52', 'Ideal Week'],
+          ['21:27', 'Touch Calendar'],
+          ['23:50', 'Client Experience'],
+          ['26:05', 'Brand & Marketing'],
+          ['28:51', 'Systems & Leverage'],
+          ['32:45', '90-Day Plan, Scorecard & One-Page Summary']
+        ]
+      }
+    ];
+
+    var WATCH_KEY = 'rls_bpc_watched';
+    var $ = function (id) { return document.getElementById(id); };
+    var tabsEl = $('bpc-tabs'), iframe = $('bpc-iframe'), listEl = $('bpc-chapter-list');
+    var current = 0;
+
+    function secs(t) { var p = t.split(':').map(Number); return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p[0]*60 + p[1]; }
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function getWatched() { try { return JSON.parse(localStorage.getItem(WATCH_KEY)) || {}; } catch (e) { return {}; } }
+    function setWatched(w) { try { localStorage.setItem(WATCH_KEY, JSON.stringify(w)); } catch (e) {} }
+
+    function embed(id, start, autoplay) {
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1' +
+        (start ? '&start=' + start : '') + (autoplay ? '&autoplay=1' : '');
+    }
+
+    function renderTabs() {
+      var w = getWatched();
+      tabsEl.innerHTML = SESSIONS.map(function (s, i) {
+        return '<button class="bpc-tab' + (i === current ? ' is-active' : '') + (w[s.id] ? ' is-watched' : '') +
+          '" role="tab" aria-selected="' + (i === current) + '" data-i="' + i + '">' +
+          '<span class="bpc-tab__kicker"><span>' + esc(s.label) + '</span>' +
+          '<span class="bpc-watched"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Watched</span></span>' +
+          '<span class="bpc-tab__title">' + esc(s.title) + '</span>' +
+          '<span class="bpc-tab__len">' + esc(s.length) + ' · ' + s.chapters.length + ' chapters</span></button>';
+      }).join('');
+      tabsEl.querySelectorAll('.bpc-tab').forEach(function (b) {
+        b.addEventListener('click', function () { select(+b.dataset.i, true); });
+      });
+    }
+
+    function renderMark() {
+      var done = !!getWatched()[SESSIONS[current].id], b = $('bpc-mark');
+      b.classList.toggle('is-done', done);
+      b.innerHTML = done
+        ? '<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Watched'
+        : 'Mark as watched';
+    }
+
+    function select(i, userClick) {
+      current = i;
+      var s = SESSIONS[i];
+      embed(s.id, 0, false);
+      $('bpc-title').textContent = s.label + ': ' + s.title;
+      $('bpc-summary').textContent = s.summary;
+      $('bpc-bring').textContent = s.bring;
+      $('bpc-yt').href = 'https://youtu.be/' + s.id;
+      listEl.innerHTML = s.chapters.map(function (c, k) {
+        return '<button class="bpc-chapter" type="button" data-k="' + k + '"><span class="bpc-chapter__time">' + c[0] +
+          '</span><span class="bpc-chapter__name">' + esc(c[1]) + '</span></button>';
+      }).join('');
+      listEl.querySelectorAll('.bpc-chapter').forEach(function (b) {
+        b.addEventListener('click', function () {
+          listEl.querySelectorAll('.bpc-chapter').forEach(function (x) { x.classList.remove('is-current'); });
+          b.classList.add('is-current');
+          embed(s.id, secs(s.chapters[+b.dataset.k][0]), true);
+          if (window.innerWidth <= 900) iframe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+      renderTabs(); renderMark();
+      if (userClick && history.replaceState) history.replaceState(null, '', '#session-' + (i + 1));
+    }
+
+    $('bpc-mark').addEventListener('click', function () {
+      var w = getWatched(), id = SESSIONS[current].id;
+      if (w[id]) delete w[id]; else w[id] = true;
+      setWatched(w); renderTabs(); renderMark();
+    });
+
+    var m = /^#session-(\d)$/.exec(location.hash);
+    select(m && SESSIONS[+m[1] - 1] ? +m[1] - 1 : 0, false);
+  })();
+  </script>
+
+  <script>
+  function rlsLogout() {
+    sessionStorage.removeItem('rls_hub_auth');
+    window.location.href = 'https://info.royallepagesolutions.com/pages/agent-hub/';
+  }
+  </script>
+
+</body>
+</html>
