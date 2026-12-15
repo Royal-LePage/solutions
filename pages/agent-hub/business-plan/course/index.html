@@ -119,6 +119,56 @@
     .bpc-footer-note { text-align: center; padding: 0 2rem 3rem; font-size: 0.78rem; font-weight: 300; color: var(--rls-taupe); }
     .bpc-footer-note a { color: var(--rls-taupe); text-decoration: underline; }
 
+    /* ── Getting started + written guide ─────────── */
+    .bpc-start { margin-bottom: 1.75rem; }
+    .bpc-guide { margin-top: 3rem; border-top: 3px solid var(--rls-black); padding-top: 1.5rem; }
+    .bpc-guide__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.25rem; }
+    .bpc-guide__kicker { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rls-red); margin-bottom: 0.3rem; }
+    .bpc-guide__title { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
+    .bpc-guide__sub { margin-top: 0.35rem; font-size: 0.85rem; font-weight: 300; color: #555; }
+    .bpc-guide__tools { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .bpc-ess-key { color: var(--rls-red); font-weight: 500; }
+
+    .bpc-step { border: 1px solid var(--rls-stone); border-left: 3px solid var(--rls-stone); margin-bottom: 0.6rem; background: var(--rls-white); }
+    .bpc-step[open] { border-left-color: var(--rls-red); }
+    .bpc-step--start { border-left-color: var(--rls-black); background: #fafafa; }
+    .bpc-step summary { list-style: none; display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1.1rem; cursor: pointer; }
+    .bpc-step summary::-webkit-details-marker { display: none; }
+    .bpc-step summary:hover { background: var(--rls-light-grey); }
+    .bpc-step__n { flex-shrink: 0; min-width: 4.3rem; font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rls-taupe); display: flex; align-items: center; }
+    .bpc-step__t { flex: 1; font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+    .bpc-step__t .bpc-ess-key { margin-left: 0.35rem; }
+    .bpc-step__chev { width: 9px; height: 9px; border-right: 2px solid var(--rls-taupe); border-bottom: 2px solid var(--rls-taupe); transform: rotate(45deg); transition: transform 0.2s; margin-right: 0.25rem; flex-shrink: 0; }
+    .bpc-step[open] .bpc-step__chev { transform: translateY(3px) rotate(-135deg); }
+    .bpc-step__body { padding: 0.25rem 1.1rem 1.2rem 6.3rem; font-size: 0.9rem; line-height: 1.6; color: #222; }
+    .bpc-step__purpose { font-weight: 300; color: #333; margin-bottom: 0.9rem; max-width: 760px; }
+    .bpc-step__body h4 { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rls-taupe); margin: 1rem 0 0.4rem; }
+    .bpc-step__body ul, .bpc-step__body ol { padding-left: 1.2rem; max-width: 800px; }
+    .bpc-step__body li { margin-bottom: 0.35rem; }
+    .bpc-step__body b { font-weight: 500; }
+    .bpc-step__tip { margin-top: 1rem; background: var(--rls-light-grey); border-left: 3px solid var(--rls-red); padding: 0.75rem 1rem; max-width: 800px; }
+    .bpc-step__tip b:first-child { color: var(--rls-red); }
+    .bpc-step__actions { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .bpc-print-only { display: none; }
+
+    @media print {
+      @page { margin: 14mm; }
+      body { font-size: 10.5pt; }
+      #rls-header, #rls-menu-overlay, #rls-slide-menu, [id^="rls-submenu"], body > header, body > nav, footer,
+      .bpc-hero, .bpc-how, .bpc-tabs, .bpc-session, .bpc-help, .bpc-footer-note, .no-print, .bpc-step__actions, .bpc-step__chev { display: none !important; }
+      body { padding-top: 0 !important; }
+      .bpc-main { padding: 0 !important; max-width: none; }
+      .bpc-guide { margin-top: 0; border-top: 0; padding-top: 0; }
+      .bpc-print-only { display: block; font-size: 8.5pt; color: #666; margin-bottom: 4mm; }
+      .bpc-guide__sub { display: none; }
+      .bpc-step { border: 0; border-top: 1px solid #ccc; margin: 0; }
+      .bpc-step summary { padding: 3mm 0 1mm; break-after: avoid; page-break-after: avoid; }
+      .bpc-step__body h4 { break-after: avoid; page-break-after: avoid; }
+      .bpc-step__body li, .bpc-step__purpose { break-inside: avoid; }
+      .bpc-step__body { padding: 0 0 3mm 0; }
+      .bpc-step__tip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
     @media (max-width: 900px) {
       .bpc-session { grid-template-columns: 1fr; }
       .bpc-how__inner { grid-template-columns: 1fr; gap: 1rem; }
@@ -126,6 +176,8 @@
     @media (max-width: 600px) {
       .bpc-tabs { grid-template-columns: 1fr; }
       .bpc-main { padding: 1.75rem 1.25rem 3rem; }
+      .bpc-step__body { padding-left: 1.1rem; }
+      .bpc-step__n { min-width: 3.6rem; }
     }
   </style>
 </head>
@@ -169,6 +221,19 @@
     </section>
 
     <div class="bpc-main">
+      <section class="bpc-start no-print" aria-labelledby="bpc-start-title">
+        <details class="bpc-step bpc-step--start">
+          <summary>
+            <span class="bpc-step__n">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="bpc-step__t" id="bpc-start-title">Getting started: signing in, saving, printing</span>
+            <span class="bpc-step__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="bpc-step__body" id="bpc-start-body"></div>
+        </details>
+      </section>
+
       <div class="bpc-tabs" role="tablist" id="bpc-tabs"></div>
 
       <div class="bpc-session">
@@ -193,6 +258,24 @@
           <div id="bpc-chapter-list"></div>
         </aside>
       </div>
+
+      <section class="bpc-guide" aria-labelledby="bpc-guide-title">
+        <div class="bpc-guide__head">
+          <div>
+            <p class="bpc-guide__kicker">Written guide</p>
+            <h2 class="bpc-guide__title" id="bpc-guide-title"></h2>
+            <p class="bpc-guide__sub">Click a step to open it. <span class="bpc-ess-key">★</span> marks the Essentials, the core steps to do first.</p>
+          </div>
+          <div class="bpc-guide__tools no-print">
+            <button class="bpc-btn" type="button" id="bpc-expand">Open all steps</button>
+            <button class="bpc-btn" type="button" id="bpc-print">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M4 6V2h8v4M4 12H2V7h12v5h-2M4 10h8v4H4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              Print this session's guide
+            </button>
+          </div>
+        </div>
+        <div id="bpc-steps"></div>
+      </section>
     </div>
 
     <section class="bpc-help">
@@ -207,6 +290,238 @@
       View important notices at <a href="https://rlp.ca/notices" target="_blank" rel="noopener">rlp.ca/notices</a>.
     </p>
   </main>
+
+  <script>
+  /* ── Written guide: edit here ────────────────────
+     One entry per builder step, grouped by the session that covers it.
+     n = step number in the builder, ess = Essentials step, ch = chapter time in that session's video.
+     p = what the step is for; fill = what to enter; tips = good to know. */
+  window.BPC_START = {
+    p: 'The Business Plan Builder walks you through 22 steps in seven chapters: Look back, Foundation, Positioning, Numbers, Strategy, The plan and Execution. Here’s how the tool itself works before you start.',
+    sections: [
+      ['Signing in', [
+        'Go to the <b>Agent Hub</b> and click <b>Business Plan Builder</b>, then <b>Build my plan</b>.',
+        'Click <b>Sign in with Google</b>, or use <b>Create account</b> to sign up with an email and password. You’ll get a verification email: click the link, then come back and press <b>I’ve verified — continue</b>. Check your spam folder if it doesn’t arrive.',
+        'Use your <b>@royallepage.ca</b> email if you have one, and the <b>same email every time</b>. Each email has its own plan.',
+        'Forgot your password? Use <b>Forgot password?</b> on the sign-in screen to get a reset link.'
+      ]],
+      ['Saving and privacy', [
+        '<b>Everything saves as you type.</b> There’s no save button. Pick up where you left off on any device.',
+        'Your plan is <b>private to you</b>. No one else, including the office, can see what you enter.',
+        'If you have your plan open in two places, you may see <i>“This plan was just changed on another device or tab.”</i> Choose <b>Load the latest version</b> to pick up the newer one, or <b>Keep mine</b> to keep what’s on this screen.'
+      ]],
+      ['Getting around', [
+        'Use the step menu on the left, or the buttons at the bottom of each step to go to the previous or next step.',
+        '<b>★ Essentials</b> (top of the step menu) shows just the core steps marked ★, plus Start Here and the One-Page Summary. <b>All steps</b> shows every step. Can’t find a step? Switch to All steps.',
+        'The bar at the top shows your plan at a glance as you work: GCI goal, net income, closed sides, conversations and contacts per day, and your budget surplus.',
+        'Rough numbers are fine. Leave anything blank you don’t know yet and come back to it.'
+      ]],
+      ['The More ▾ menu', [
+        '<b>Show a sample plan</b> opens a finished plan for a made-up agent so you can see how every step looks filled in. Nothing you change there is saved; click <b>Back to my plan</b> when you’re done.',
+        '<b>Plan year</b> switches which year’s plan you’re working on.',
+        '<b>Export a copy</b> downloads a backup file of your plan; <b>Import a copy</b> loads one back in.',
+        '<b>Clear plan</b> erases everything. Export a copy first if you might want it back.'
+      ]],
+      ['Printing', [
+        '<b>Print one-page summary</b> prints your whole plan on one page to sign and pin up.',
+        '<b>Print summary + year at a glance</b> (in More ▾) adds a second page with your month-by-month year.',
+        '<b>Print full plan</b> prints every step.'
+      ]]
+    ]
+  };
+
+  window.BPC_STEPS = [
+    /* ── Session 1 ─────────────────────────────── */
+    [
+      { n: 0, t: 'Start Here', ch: '1:45',
+        p: 'Your starting page: how the plan works, what to have handy, and the seven chapters.',
+        fill: ['Enter <b>your name</b>. It appears on your printed plan.'],
+        tips: ['<b>Have these handy:</b> last year’s closed sides and GCI (skip if it’s your first year), your commission plan (split, cap, cap anniversary and how much cap you’ll have paid by Dec 31), a rough monthly budget, and how many people are in your database.',
+               'Click any chapter card to jump straight to it.'] },
+      { n: 1, t: 'Look Back', ess: true, ch: '1:45',
+        p: 'An honest look at the last 12 months: what you produced, what worked, and what to leave behind.',
+        fill: ['<b>Listing sides closed</b>, <b>Buyer sides closed</b>, <b>Average sale price</b> and <b>Gross commission (GCI)</b>.',
+               '<b>Reflection:</b> what worked, what didn’t, your best deal and why, your hardest deal and what you learned, what to stop, start and keep doing, and your biggest time-wasters.'],
+        tips: ['<b>Pull your numbers from Deal Manager:</b> Reports › Deal Summary.',
+               '<b>Average sale price</b> = your total sales volume ÷ number of ends. For example, $6.8M ÷ 13 ends ≈ $523,000.',
+               '<b>First year?</b> Tick <b>This is my first year</b> and skip to the next step. Your plan works from your goal and budget instead.',
+               'Think beyond work: what gave you balance this year, and what drained it?'] },
+      { n: 3, t: 'Vision & Goals', ess: true, ch: '15:53',
+        p: 'Where you’re going and why it matters. Everything else in the plan points back to this page.',
+        fill: ['Your <b>vision board</b> (optional): click <b>Open Canva vision board templates</b>, build your board, then paste its link into <b>Link to my vision board</b>.',
+               '<b>5+ year vision</b>, <b>3-year goals</b>, <b>1-year goals</b>, <b>90-day priorities</b> and <b>My why</b>.'],
+        how: ['In Canva, pick a template and click <b>Customize this template</b>.',
+              'Open <b>Elements</b> on the left and search for anything that represents your goals: travel, family, a new home, a hobby. Photos with a crown are premium; the rest are free.',
+              'Drag photos onto the board. Cover every part of your life: business, daily habits, family, finances and health.',
+              'Click <b>Share › Download</b> to save it as a PDF or image and print it.',
+              'Copy the board’s address from your browser and paste it into the plan so it’s one click away.'],
+        tips: ['Any Canva account works, and the free plan is fine.',
+               '<b>Lifestyle first, then the numbers.</b> Decide the life you want, then work back to the business that pays for it. Deals are the result, not the goal.',
+               'Your 1-year goals carry over to the <b>Your Goal</b> step.'] },
+      { n: 4, t: 'Values & Mission', ess: true, ch: '31:08',
+        p: 'What you stand for and who you serve: the principles that guide how you work.',
+        fill: ['<b>Core values:</b> tap words in the word bank that fit you (or type your own) until you have 10–15, then narrow to your top 3–5.',
+               'For each core value: <b>what it means</b> and <b>what it looks like in practice</b>.',
+               '<b>My mission:</b> who you serve, what you do for them, and the purpose behind it.'],
+        tips: ['A core value describes <b>how you act</b>, a principle you won’t trade away even when it costs you a deal. It isn’t a goal (“success”) or a skill (“negotiating”).',
+               'To find yours, think of 2–3 moments you felt proud or energized, and a time you felt frustrated. Which value was being lived, or stepped on?',
+               'Test each word: would you keep it even if it cost you money? Would people who know you well say it describes you?',
+               'Tap a word again to remove it.'] },
+      { n: 5, t: 'Ideal Client & UVP', ess: true, ch: '36:08',
+        p: 'Who you’re best positioned to serve, and why they should choose you.',
+        fill: ['<b>My ideal client</b> and <b>their needs</b>.',
+               '<b>My unique value proposition (UVP):</b> what value you create and what makes it meaningfully different.',
+               '<b>Positioning statement:</b> fill in the blanks: <i>For… I am the real estate professional who… because… so they can…</i> A preview of your full statement appears below.'],
+        tips: ['<b>“Unique” doesn’t mean nobody else does it.</b> It’s the combination of who you serve + the problem you solve + how you solve it + the outcome you create.'] },
+      { n: 6, t: 'Business Model & Market', ch: '38:24',
+        p: 'What kind of real estate business you’re building, and the market you’ll focus on.',
+        fill: ['<b>Business model:</b> primary business (buyers, sellers, investors or mixed), structure (individual, team, future team), approach (referral, prospecting, marketing or hybrid), full-time or part-time.',
+               'Your <b>geographic market</b>, <b>property types</b>, <b>price range</b> and <b>desired working hours</b> per week.',
+               'Does this model support the life in your vision?',
+               '<b>Target market:</b> primary and secondary client, geographic focus, property focus, and the market opportunity you’re best positioned for.'],
+        tips: ['Not a ★ step, so it shows under <b>All steps</b>, not Essentials.',
+               'Optional: <b>Go deeper › Competitive landscape</b>. Tick who your clients might choose instead of you (other agents, discount brokerages, teams, FSBO, online platforms, friends or family, doing nothing) and why they’d choose you instead.'] }
+    ],
+    /* ── Session 2 ─────────────────────────────── */
+    [
+      { n: 7, t: 'Your Goal', ch: '3:11',
+        p: 'What a typical deal is worth and how many you need.',
+        fill: ['<b>Average sale price</b> and <b>commission per side</b>: 3.5% or 3.0% on the first $100K and 1.5% on the balance, other tiered rates, a flat %, or a flat fee per side.',
+               '<b>How to set your goal:</b> choose <b>GCI goal</b>, <b>Work back from my budget</b> or <b>Number of deals</b>.',
+               'Then the <b>share of your deals that are sellers</b> (the rest are buyers), or your listing and buyer sides goal.'],
+        tips: ['Your 1-year goals from Vision & Goals show at the top for reference.',
+               '<b>First business plan?</b> Choose <b>Work back from my budget</b>. Fill in Your Budget first and the builder works out the GCI you need from your real costs.',
+               'The builder shows your GCI goal, total closed sides, listings and buyers, and sales volume. Deals needed = GCI goal ÷ what one side pays.',
+               'You can change your average sale price anytime, for example if you’re moving into a new price range.'] },
+      { n: 8, t: 'Your Budget', ess: true, ch: '11:13',
+        p: 'What your business and your life cost. This sets the minimum your plan has to cover.',
+        fill: ['<b>Brokerage split & cap:</b> your split (10%, 20%, 30% or custom), annual cap (blank = no cap), <b>cap anniversary</b> month, and how much cap you’ll have paid by Dec 31.',
+               '<b>Brokerage fees per deal:</b> deal fee per side and how it’s charged (on every deal, toward your cap, or only after you cap), and your donation to the Royal LePage Shelter Foundation per deal. The RLP royalty (1%, max $1,525 a year) is filled in for you.',
+               '<b>Monthly business costs:</b> brokerage fees, Royal LePage Canada corporate fees, office rent, board & MLS® fees, technology, vehicle, accounting & legal, payroll and other costs.',
+               '<b>Annual fees:</b> board, association & RECA fees and general liability insurance.',
+               '<b>Marketing</b> (yearly) and <b>growth</b> (monthly: coaching and assistant).',
+               '<b>Personal costs</b> (monthly): housing, transportation, groceries, utilities, insurance, childcare, debt payments. <b>Lifestyle</b>: dining, travel and giving.'],
+        tips: ['<b>Shortcut:</b> click <b>I am a CREB® agent</b> or <b>I am an Alberta West agent</b> and your 2026 board fees fill in. <b>Go deeper</b> shows what’s in them: CREB®/AREA dues are due in February, CREA in March, RECA in September.',
+               'The builder flags marketing below <b>10% of GCI</b>. Leave marketing blank and the plan uses the 10% suggestion.',
+               'Use <b>+ Add</b> for any cost that isn’t listed.',
+               'Your totals show at the bottom: business, personal and total per year.',
+               'Not sure of your split, cap or fees? They match the deduction summary on your deal statement, or ask the office.'] },
+      { n: 9, t: 'Savings & Reserves', ess: true, ch: '23:42',
+        p: 'Money you set aside before you spend: tax and GST holdbacks, then pay yourself first.',
+        fill: ['<b>Holdbacks:</b> your income tax holdback (% of each cheque) and GST collected (% of commission).',
+               '<b>Long-term savings:</b> RRSP and TFSA as a monthly amount, a yearly lump sum, a % of each transaction, or any mix.',
+               '<b>Debt reduction goal</b> per year, beyond your regular payments.',
+               '<b>Cash reserve:</b> what you have today and your target (3 to 12 months).'],
+        tips: ['Ask the office about holding your tax and GST for you from each cheque.',
+               'A common guideline for commission earners is <b>3 to 6 months</b> of your non-negotiables in the bank. The builder shows how many months you have now and how far to go.',
+               'Everything here is <b>pay yourself first</b>: treated as non-negotiable, like your mortgage, and counted in your minimum GCI.'] },
+      { n: 10, t: 'Seasonality & Cash Flow', ch: '25:46',
+        p: 'When deals go firm, when they close, and when you actually get paid.',
+        fill: ['<b>Your market:</b> Calgary & area or Canmore & Bow Valley.',
+               '<b>Firm to possession:</b> about 30, 45, 60 or 90 days.'],
+        tips: ['Not a ★ step, so it shows under <b>All steps</b>, not Essentials.',
+               'The top chart is 10 years of sales by month in your market; the bottom chart is the deals <b>you</b> need to go firm each month. Months are tagged <b>Busy</b> (110%+ of an average month), <b>Neutral</b> or <b>Slow</b> (under 90%).',
+               '<b>Use the slow months to fill the busy ones.</b> Plan your heaviest prospecting and client events for November to February.',
+               '<b>Go deeper › Change your monthly pattern:</b> 100 = an average month. Re-weight any month to match your business, like time off. <b>Reset</b> puts it back.',
+               'The <b>cash flow projection</b> shows what lands in your account each month after holdbacks and expenses, starting from your cash reserves today.'] },
+      { n: 11, t: 'Your Numbers', ess: true, ch: '33:16',
+        p: 'Does it all work? This step pulls your goal, budget and savings together.',
+        fill: ['Nothing to enter: this step is calculated from the steps before it.'],
+        tips: ['The message at the top tells you if your goal is <b>below your minimum</b>, covers your non-negotiables but not 10% marketing, is <b>over your plan</b>, or covers everything, with the GCI you’d need to fix it.',
+               '<b>Deductions over your cap year:</b> split, deal fees, Shelter Foundation donations, RLP royalty and total deductions as a % of GCI.',
+               '<b>What’s left after your non-negotiables</b> and <b>your plan for what’s left</b>: marketing, growth and lifestyle.',
+               'Net income, <b>take-home after tax & RRSP</b>, and months of cash reserves. Take-home is a safe estimate; because business expenses are tax-deductible, your real take-home is usually a bit higher. Check with your accountant.'] }
+    ],
+    /* ── Session 3 ─────────────────────────────── */
+    [
+      { n: 2, t: 'SWOT', ch: '0:00',
+        p: 'Where you stand today: strengths and weaknesses inside your business, opportunities and threats around it.',
+        fill: ['Your <b>strengths</b>, <b>weaknesses</b>, <b>opportunities</b> and <b>threats</b>. Prompt questions under each box help you get started.'],
+        tips: ['This step sits in the Look back chapter, right after Look Back.',
+               'Your SWOT shows on Strategic Priorities so you can pick a strength to lean on, a weakness to fix and an opportunity to chase.'] },
+      { n: 12, t: 'Strategic Priorities', ess: true, ch: '0:00',
+        p: 'The few areas you’ll focus on to hit your goals, and how.',
+        fill: ['3–5 rows: <b>goal</b>, <b>strategic priority</b>, <b>why it’s critical</b>, <b>strategy</b>, <b>key measure</b> and <b>target</b> (per year, month or week; higher or lower is better). Use <b>+ Add priority</b> for more.',
+               '<b>What will I deliberately NOT focus on this year?</b>'],
+        tips: ['Example: <i>Grow my referral business</i>. Why: most of last year came from my sphere and past clients. Strategy: rank the database A to D and touch A and B clients monthly. Measure: referrals received.',
+               'Your key measures carry over to the Quarterly Scorecard.',
+               'Strategy is as much about what you skip as what you do.'] },
+      { n: 13, t: 'Lead Generation', ess: true, ch: '8:53',
+        p: 'Where your best clients will come from.',
+        fill: ['<b>Lead source portfolio:</b> for each source (sphere/referrals, past clients, geographic farming, open houses, social media, paid ads, networking, professional partners, online search/SEO, other), set a priority, <b>last year’s deals</b> and your <b>goal</b>.',
+               '<b>My primary channels:</b> for each primary source: why this channel, who it reaches, your strategy, the resources it needs (time, money, people) and the result you expect.'],
+        tips: ['Mark <b>3–5 primary channels</b>. It keeps you from trying to do everything.',
+               'Use your Deal Summary to count last year’s deals by source.',
+               'Your goal total should match your goal in sides. The builder tells you if it doesn’t.'] },
+      { n: 14, t: 'Activity Plan', ess: true, ch: '14:12',
+        p: 'Turns your goal into the daily conversations that produce it.',
+        fill: ['<b>Conversion ratios:</b> listing appointments that sign, signed listings that close, buyer consults that sign, signed buyers that close, conversations per appointment, conversations per prospecting hour, prospecting days per week, weeks off.',
+               '<b>Referral targets:</b> referrals needed per close and contacts needed per referral.',
+               '<b>Your database:</b> how many people are in each Buffini group (A+, A, B, C, O, D) and new contacts you’ll add per month.'],
+        tips: ['<b>First year?</b> Leave the ratios blank to use the typical ones in grey: 60% of listing appointments sign, 85% of signed listings close, 60% of buyer consults sign, 75% of signed buyers close, 25 conversations per appointment, 5 per hour, 5 days a week, 4 weeks off, 3 referrals per close, 20 contacts per referral.',
+               'The builder shows prospecting conversations, hours, appointments, consultations and listings per year, month, week and day, plus your <b>total per day</b>.',
+               '<b>Is your database big enough?</b> A+ have sent you referrals; A would refer you; B would if shown how; C could in future; O are online leads to move up or down; D are to be deleted. The builder checks your database can support your referral target.',
+               '<b>A contact</b> is a real voice-to-voice or face-to-face conversation where you ask for a referral. Likes, emails and mailers don’t count.'] },
+      { n: 15, t: 'Ideal Week', ess: true, ch: '19:52',
+        p: 'Makes sure your plan fits in your calendar.',
+        fill: ['Set what each block of your week is for (Monday to Sunday, five blocks a day): prospecting, appointments, client service, admin, marketing, learning, family/personal or off.'],
+        tips: ['Click <b>Fill empty blocks with a starting week</b>, then adjust. <b>Clear</b> starts over.',
+               'Block vacations and family time first, then prospecting, then everything else.',
+               'The builder totals your working hours, prospecting hours, prospecting days and family hours, and checks your prospecting time covers your Activity Plan.',
+               'Protect your prospecting blocks like client appointments.'] },
+      { n: 16, t: 'Touch Calendar', ch: '21:27',
+        p: 'A reason to reach out to your sphere and past clients every month.',
+        fill: ['For each month: a <b>reason to call</b>, <b>reason to text or email</b>, <b>pop-by idea</b>, <b>video or social post</b> and <b>event or client party</b>. Use the tabs to work one quarter at a time, or see all months.'],
+        tips: ['Click <b>Fill empty cells with suggestions</b> for a starting point.',
+               'Need more ideas? Use the 250 touchpoint ideas list.',
+               '<b>Minimum rhythm:</b> one business mixer a quarter and a client appreciation event at least twice a year. Put the dates in your calendar now.'] },
+      { n: 17, t: 'Client Experience', ch: '23:50',
+        p: 'The experience every client should have with you, tied to your mission, values and UVP.',
+        fill: ['<b>What experience do I want every client to have?</b>',
+               '<b>What standard will I hold myself to?</b> For example: every client always knows what’s happening, what happens next, and what decisions they need to make.'],
+        tips: ['A standard like this becomes an <b>operating strategy</b>, not just a marketing claim.',
+               'Optional: <b>Go deeper › Map the client journey</b>. For each stage, from lead and consultation to closing and post-close: what the client needs, what you’ll provide, how you’ll communicate, and what makes it distinctive.'] },
+      { n: 18, t: 'Brand & Marketing', ch: '26:05',
+        p: 'How you’ll show up: what your marketing should do, where, and how often.',
+        fill: ['<b>Content strategy:</b> your platforms, content themes and production process.',
+               '<b>Weekly content mix:</b> personal posts, professional posts and “AND” posts (your niche) per week, and your AND topic.'],
+        tips: ['Marketing should <b>educate</b>, <b>build trust</b>, <b>demonstrate results</b> and <b>generate conversations</b>.',
+               'Aim for at least 3 posts a week with a mix of all three types.',
+               'Your marketing budget carries over from Your Budget. Make sure your platforms and themes match where that money goes.',
+               'Optional: <b>Go deeper › Brand position</b> (what you want to be known for vs. what you’re known for today) and <b>Brand audit — Google yourself</b>: check your Google results, Google Business Profile reviews, headshot, Royal LePage bio, LinkedIn and social links. Repeat the audit every quarter.'] },
+      { n: 19, t: 'Systems & Leverage', ch: '28:51',
+        p: 'What needs to happen consistently, and what doesn’t need to be you.',
+        fill: ['What needs to happen consistently for your business to work, and how you’ll make sure it does.',
+               'What should only you do, what can be systemized, and what can eventually be delegated.',
+               '<b>Tech stack:</b> CRM, transaction management, forms & e-signature, accounting, social scheduling and other.',
+               '<b>Systems initiatives this year</b>, each with a target date and priority. Use <b>+ Add initiative</b>.'],
+        tips: ['Optional: <b>Go deeper › Systems review</b>. Go area by area: who owns it now, your decision (only I do, systemize, delegate, automate or delete) and the tool or process.'] },
+      { n: 20, t: '90-Day Action Plan', ch: '32:45',
+        p: 'Your priorities turned into dated actions for the next 90 days.',
+        fill: ['<b>Accountability:</b> your partner or coach, how often you’ll meet, and your first meeting date.',
+               '<b>Next 90 days:</b> each action, the priority it supports, owner, due date, and a tick when it’s done. Use <b>+ Add action</b>.',
+               '<b>My commitment:</b> what you’ll commit to this year, no matter what the market does.'],
+        tips: ['Start from your strategic priorities and systems initiatives.',
+               'Review this list at every quarterly check-in and write the next 90 days.',
+               'Your commitment prints at the bottom of your one-page summary with a signature line.'] },
+      { n: 21, t: 'Quarterly Scorecard', ch: '32:45',
+        p: 'Once a quarter: enter your actuals and see if you’re on pace.',
+        fill: ['<b>Quarterly results:</b> actual sides and actual GCI against your targets.',
+               '<b>Activity & expenses:</b> actual conversations, appointments, listings taken and business expenses.',
+               '<b>Strategic priority measures:</b> the actual for each key measure, each quarter.',
+               '<b>Red · Yellow · Green:</b> click each cell to rate how each priority is going.',
+               '<b>Letter to future you</b>, dated December 31.'],
+        tips: ['Targets follow the season: activity is heaviest in the quarters that feed the spring market.',
+               'For per-week or per-month measures, enter your <b>average</b> for the quarter. Measures set to “lower is better” count as on track when you stay under them.'] },
+      { n: 22, t: 'One-Page Summary', ch: '32:45',
+        p: 'Your whole plan on one page.',
+        fill: ['Nothing to enter: it’s built from everything else. Steps you haven’t filled in are left off.'],
+        tips: ['Click <b>Print one-page summary</b>, sign it, and put it on your wall where you’ll see it every day.',
+               '<b>Print summary + year at a glance</b> adds a second page with your month-by-month year.',
+               'Bring it to your quarterly check-ins.'] }
+    ]
+  ];
+  </script>
 
   <script>
   (function () {
@@ -318,9 +633,65 @@
           if (window.innerWidth <= 900) iframe.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
       });
-      renderTabs(); renderMark();
+      renderTabs(); renderMark(); renderGuide(i);
       if (userClick && history.replaceState) history.replaceState(null, '', '#session-' + (i + 1));
     }
+
+    /* ── Written guide ───────────────────────────── */
+    function list(items, ordered) {
+      var tag = ordered ? 'ol' : 'ul';
+      return '<' + tag + '>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</' + tag + '>';
+    }
+    function seekTo(time) {
+      embed(SESSIONS[current].id, secs(time), true);
+      iframe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function renderGuide(i) {
+      var s = SESSIONS[i], steps = (window.BPC_STEPS || [])[i] || [];
+      $('bpc-guide-title').textContent = s.label + ': ' + s.title + ' — step by step';
+      $('bpc-steps').innerHTML =
+        '<p class="bpc-print-only">Royal LePage Solutions · Business Plan Builder · ' + esc(s.label) + ': ' + esc(s.title) + '</p>' +
+        steps.map(function (st, k) {
+          var body = '<p class="bpc-step__purpose">' + st.p + '</p>';
+          if (st.fill && st.fill.length) body += '<h4>What to fill in</h4>' + list(st.fill);
+          if (st.how && st.how.length) body += '<h4>How to do it</h4>' + list(st.how, true);
+          if (st.tips && st.tips.length) body += '<h4>Good to know</h4>' + list(st.tips);
+          body += '<div class="bpc-step__actions"><button class="bpc-btn" type="button" data-seek="' + st.ch + '">' +
+            '<svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>' +
+            'Watch this part (' + st.ch + ')</button></div>';
+          return '<details class="bpc-step" id="step-' + (st.n || 'start-here') + '"><summary>' +
+            '<span class="bpc-step__n">' + (st.n ? 'Step ' + st.n : 'Start') + '</span>' +
+            '<span class="bpc-step__t">' + esc(st.t) + (st.ess ? '<span class="bpc-ess-key" title="Essential step">★</span>' : '') + '</span>' +
+            '<span class="bpc-step__chev" aria-hidden="true"></span></summary>' +
+            '<div class="bpc-step__body">' + body + '</div></details>';
+        }).join('');
+      $('bpc-steps').querySelectorAll('[data-seek]').forEach(function (b) {
+        b.addEventListener('click', function () { seekTo(b.dataset.seek); });
+      });
+      updateExpandLabel();
+    }
+    function allSteps() { return $('bpc-steps').querySelectorAll('details.bpc-step'); }
+    function updateExpandLabel() {
+      var d = allSteps(), open = Array.prototype.every.call(d, function (x) { return x.open; });
+      $('bpc-expand').textContent = d.length && open ? 'Close all steps' : 'Open all steps';
+    }
+    $('bpc-steps').addEventListener('toggle', updateExpandLabel, true);
+    $('bpc-expand').addEventListener('click', function () {
+      var d = allSteps(), open = Array.prototype.every.call(d, function (x) { return x.open; });
+      d.forEach(function (x) { x.open = !open; }); updateExpandLabel();
+    });
+    $('bpc-print').addEventListener('click', function () {
+      var d = allSteps(), was = Array.prototype.map.call(d, function (x) { return x.open; });
+      d.forEach(function (x) { x.open = true; });
+      window.print();
+      d.forEach(function (x, k) { x.open = was[k]; }); updateExpandLabel();
+    });
+
+    (function renderStart() {
+      var g = window.BPC_START; if (!g) return;
+      $('bpc-start-body').innerHTML = '<p class="bpc-step__purpose">' + g.p + '</p>' +
+        g.sections.map(function (sec) { return '<h4>' + esc(sec[0]) + '</h4>' + list(sec[1]); }).join('');
+    })();
 
     $('bpc-mark').addEventListener('click', function () {
       var w = getWatched(), id = SESSIONS[current].id;
